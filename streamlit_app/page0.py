@@ -46,7 +46,7 @@ st.write(" ")
 # Titre
 st.markdown("# **Phase 1 : Développeur Python & Architecte API**")
 # Afficher l'image séparément
-st.image("architecture.png", use_container_width=True)
+st.image("https://github.com/JosueAfouda/films-analytics/blob/main/streamlit_app/architecture.png", use_container_width=True)
 
 st.markdown(
         """
@@ -67,7 +67,7 @@ st.write(" ")
 # Titre
 st.markdown("# **Phase 2 : Data Analyst - Exploration et Visualisation**")
 # Afficher l'image séparément
-st.image("architecturephase.png", use_container_width=True)
+st.image("https://github.com/JosueAfouda/films-analytics/blob/main/streamlit_app/architecturephase.png", use_container_width=True)
 
 st.markdown(
         """
