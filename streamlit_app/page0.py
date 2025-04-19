@@ -13,7 +13,7 @@ col1, col2, col3 = st.columns([1, 4, 1])
 # Colonne gauche : Image
 with col1:
     st.image(
-        "linkedin_profil.png",  # Remplacez par le chemin de votre image
+        "https://raw.githubusercontent.com/JosueAfouda/films-analytics/main/linkedin_profil.png",  # Remplacez par le chemin de votre image
         width=80,     # Ajustez la taille si nécessaire
         use_container_width=False,
     )
