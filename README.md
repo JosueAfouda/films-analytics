@@ -1,181 +1,148 @@
-# **Phase 2 : Data Analyst - Exploration et Visualisation**  
+# Films Analytics Project
 
-![](architecturephase.png)
+## Project Purpose and Features
 
-## Introduction
+This project provides a comprehensive analysis and visualization of movie data, including user behavior, movie ratings, and genre trends. It leverages data processing, machine learning (implied by analysis notebooks), and interactive visualization to extract insights from a movie dataset. The project also includes a Streamlit application for interactive exploration of the data.
 
-**Objectif : Explorer et analyser les données en interrogeant l’API.**  
+Key features include:
 
-🔹 **Analyse Exploratoire des Données (EDA)** :  
-- Utiliser le **SDK Python** pour requêter l’API et récupérer les données.  
-- Identifier les tendances dans les notes des films.  
-- Étudier les genres les plus populaires et les préférences des utilisateurs.  
+-   **Data Ingestion & Processing:** Handles raw movie data (e.g., `links.csv`) and processes it into structured formats (e.g., Parquet files).
+-   **Exploratory Data Analysis (EDA):** Jupyter notebooks (converted to Python scripts) for in-depth analysis of movie ratings, genres, and user interactions.
+-   **Data Visualization:** Interactive visualizations to present key findings and trends.
+-   **Movie Poster Retrieval:** A utility script to fetch movie posters.
+-   **Streamlit Web Application:** An interactive dashboard for users to explore movie data and insights.
+-   **Structured Project Layout:** Organized codebase for clarity, maintainability, and scalability.
 
-🔹 **Construction d’une Data App avec Streamlit** :  
-- Créer une **application interactive** qui permet de visualiser les tendances du cinéma.  
-- Intégrer des **tableaux dynamiques** et des **graphiques interactifs**.  
-- Offrir une **recherche avancée** des films en fonction des notes et des genres.  
+## Installation and Setup
 
-**Livrables** :  
-- Un notebook d'analyse exploratoire interactif.  
-- Une **application web Streamlit** connectée à l’API qui présente, de manière interactive, les insights aux parties prenantes.
+To set up and run this project locally, follow these steps:
 
----
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/your-username/films-analytics.git
+    cd films-analytics
+    ```
 
-## Présentation de Jupyter Notebook
+2.  **Create and activate a virtual environment:**
+    It's highly recommended to use a virtual environment to manage dependencies.
+    ```bash
+    python3 -m venv .venv
+    source .venv/bin/activate
+    ```
 
-**Jupyter Notebook** est un environnement interactif très populaire dans le monde de la **Data Science**. Il permet d’écrire du code Python, de visualiser des graphiques, d’insérer des textes explicatifs (en Markdown), et de documenter une analyse de données de manière fluide et lisible.
+3.  **Install dependencies:**
+    ```bash
+    pip install -r requirements.txt
+    ```
 
----
+## Usage Instructions
 
-### Pourquoi Jupyter Notebook est si populaire ?
+### 1. Data Processing and Analysis
 
-🔹 **Interactivité totale** : Chaque cellule de code peut être exécutée indépendamment, ce qui permet d’explorer les données pas à pas.
+The core data processing and analysis logic is contained within the Python scripts converted from Jupyter notebooks.
 
-🔹 **Documentation intégrée** : On peut facilement alterner entre du code Python et des explications en langage naturel (Markdown), ce qui en fait un excellent outil pédagogique et professionnel.
+-   **`src/notebooks_converted/film_data_analysis.py`**: Contains the main data analysis steps.
+-   **`src/notebooks_converted/film_dataviz.py`**: Focuses on data visualization.
 
-🔹 **Visualisation immédiate** : Les bibliothèques comme `matplotlib`, `seaborn` ou `plotly` s’intègrent parfaitement à Jupyter pour créer des visualisations dynamiques.
-
-🔹 **Support riche** : Intègre du HTML, des tableaux interactifs, des widgets, etc. Parfait pour présenter un projet à un client ou à une équipe.
-
----
-
-### Un outil central pour le Data Analyst
-
-Durant la phase 2, vous utiliserez Jupyter Notebook pour :
-
-- Charger et explorer les données extraites via votre SDK (et donc indirectement via l’API).
-- Réaliser une **analyse exploratoire** complète : tendances, corrélations, genres populaires...
-- Visualiser les résultats sous forme de **graphiques** compréhensibles et exploitables.
-- Créer un **notebook professionnel** que vous pourrez intégrer dans votre portfolio.
-
----
-
-Parfait, voici une version retravaillée de la section **Installation rapide** (renommée en **⚙️ Mise en place de l’environnement d’analyse**), adaptée au contexte de la formation, en précisant que l’on travaille avec **VSCode**, un environnement virtuel Python, et un dépôt GitHub :
-
----
-
-## Mise en place de l’environnement d’analyse
-
-Dans cette formation, nous utilisons **VSCode** comme éditeur principal et organisons chaque phase dans un répertoire Git dédié. Pour cette phase 2 (*Data Analyst – Exploration & Visualisation*), tu vas travailler dans un nouveau projet nommé par exemple `movielens-analytics` (tu crées ton propre répertoire GitHub et tu lui donnes le nom que tu veux)
-
-Voici les étapes pour bien démarrer :
-
-### 1. Cloner le dépôt GitHub du projet
-
-Si ce n’est pas encore fait, commence par cloner le dépôt Git que tu as créé pour cette phase :
+You can run these scripts directly:
 
 ```bash
-git clone https://github.com/JosueAfouda/movielens-analytics.git
-cd movielens-analytics
+python src/notebooks_converted/film_data_analysis.py
+python src/notebooks_converted/film_dataviz.py
 ```
+*(Note: Ensure you have the necessary raw data in `data/raw/` before running these scripts.)*
 
-### 2. Créer et activer un environnement virtuel
+### 2. Run the Streamlit Application
 
-Ensuite, configure un environnement Python isolé pour gérer les dépendances :
+To launch the interactive Streamlit dashboard:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+streamlit run src/streamlit_app/movielens_app.py
 ```
 
-> Si tu es sur Windows, utilise :  
-> `.\.venv\Scripts\activate`
+The application will open in your web browser, typically at `http://localhost:8501`.
 
-### 3. Ouvrir le projet dans VSCode
+### 3. Movie Poster Retrieval
+
+To use the movie poster retrieval utility:
 
 ```bash
-code .
+python src/get_movie_poster.py
 ```
+*(Note: This script might require additional configuration or API keys depending on its implementation.)*
 
-Si tu reçois une notification *"Sélectionner l'interpréteur Python"*, choisis l’interpréteur correspondant à ton environnement `.venv`.
+## Onboarding Guidance for New Developers
 
-### 4. Créer un dossier pour ton notebook
+Welcome to the Films Analytics Project! Here's a guide to help you get started:
 
-Organise tes fichiers en créant un dossier dédié à l’analyse :
+-   **Project Structure:**
+    -   `.venv/`: Python virtual environment.
+    -   `data/`:
+        -   `raw/`: Stores raw, unprocessed datasets (e.g., `links.csv`).
+        -   `processed/`: Contains processed data, analysis results, and generated artifacts (e.g., Parquet files, pickle files).
+    -   `docs/`: Contains documentation-related assets, such as architecture diagrams and images.
+    -   `src/`: Contains all source code.
+        -   `notebooks_converted/`: Python scripts converted from original Jupyter notebooks, containing data analysis and visualization logic.
+        -   `streamlit_app/`: Source code for the Streamlit web application.
+        -   `get_movie_poster.py`: Utility script for fetching movie posters.
+    -   `README.md`: This project overview.
+    -   `requirements.txt`: Project dependencies.
 
-```bash
-mkdir dataanalysis
-touch dataanalysis/movie_data_analysis.ipynb
-```
+-   **Key Files & Directories:**
+    -   `data/raw/links.csv`: The primary raw dataset.
+    -   `src/notebooks_converted/film_data_analysis.py`: Core data processing.
+    -   `src/notebooks_converted/film_dataviz.py`: Core data visualization.
+    -   `src/streamlit_app/movielens_app.py`: Main entry point for the Streamlit app.
 
-### 5. Installer le SDK `moviesdk`
+-   **Development Workflow:**
+    1.  Set up your environment as described in "Installation and Setup."
+    2.  Familiarize yourself with the data in `data/raw/`.
+    3.  Explore the `src/notebooks_converted/` scripts to understand the data processing and analysis pipelines.
+    4.  Run the Streamlit app to see the interactive dashboard.
+    5.  For contributions, create a new branch, implement your changes, and ensure all existing functionalities remain intact.
 
-Ce SDK te permettra d’interagir avec l’API MovieLens. Installe-le dans ton environnement :
+## Technical Stack and Architecture Overview
 
-```bash
-pip install moviesdk
-```
+### Tech Stack
 
-### 6. Lancer et configurer le Jupyter Notebook
+-   **Python:** Core programming language.
+-   **Pandas, NumPy:** For data manipulation and analysis.
+-   **Plotly Express:** For interactive data visualization.
+-   **Streamlit:** For building interactive web applications/dashboards.
+-   **PyArrow, Parquet:** For efficient data storage and retrieval.
+-   **Joblib, Pickle:** For serialization/deserialization of Python objects.
+-   **`filmsdk`:** (Specific library, if used for movie data interaction).
+-   **Virtual Environments:** For dependency management.
 
-Ouvre ton fichier `.ipynb` dans VSCode. Lorsque tu exécutes ta **première cellule**, si Jupyter n’est pas encore installé, VSCode te proposera automatiquement de l’installer (avec `ipykernel`). Accepte pour que tout soit configuré automatiquement.
+### Architecture
 
----
+The project follows a modular architecture:
 
-**Ton environnement est prêt !**
+1.  **Data Layer:** Raw data (`links.csv`) is stored in `data/raw`. Processed and derived data are stored in `data/processed` (e.g., Parquet files for efficient access).
+2.  **Analysis Layer:** Python scripts (`src/notebooks_converted/`) perform data cleaning, transformation, analysis, and generate insights.
+3.  **Application Layer:** The Streamlit application (`src/streamlit_app/`) consumes the processed data and provides an interactive user interface for exploration.
+4.  **Utility Layer:** Helper scripts like `src/get_movie_poster.py` provide specific functionalities.
 
-Tu peux maintenant démarrer ton **analyse exploratoire interactive** directement dans le fichier `movie_data_analysis.ipynb`.  
-On va explorer les films, les notes, les genres... et visualiser tout ça avec des graphiques dynamiques !
+This layered approach promotes separation of concerns, making the project scalable and easier to maintain.
 
----
+## Highlights of Your Expertise
 
-## Familiarisation avec l'API dans un notebook 
+This project demonstrates my proficiency in:
 
-Voir Fichier `dataanalysis/movie_data_analysis.ipynb` 
+-   **Data Engineering:** Handling raw data, designing data processing pipelines, and managing data storage formats (Parquet).
+-   **Data Science & Analytics:** Performing exploratory data analysis, extracting insights, and applying data visualization techniques.
+-   **MLOps Fundamentals:** Structuring projects for maintainability, managing dependencies, and preparing for deployment.
+-   **Interactive Application Development:** Building user-friendly web applications with Streamlit for data exploration.
+-   **Python Development:** Writing clean, modular, and efficient Python code.
+-   **Problem Solving:** Addressing data challenges and integrating various tools and libraries.
 
-## Visualisation des données
+## Future Improvements
 
-Voir Fichier `dataanalysis/movie_dataviz.ipynb` 
-
-## Intégration de l'API dans une application Streamlit
-
-Streamlit est une bibliothèque open-source en Python qui permet de créer des applications web interactives pour la visualisation de données et le machine learning de manière rapide et simple. Il est particulièrement populaire auprès des Data Scientists, des ingénieurs et des chercheurs qui souhaitent partager leurs analyses et modèles sans avoir à développer des interfaces web complexes.
-
-Avec Streamlit, il suffit de quelques lignes de code pour créer des applications avec des éléments interactifs comme des graphiques, des tables, des cartes, des curseurs, des boutons, etc. Le principal avantage de Streamlit est sa facilité d'utilisation : il transforme un script Python classique en une application web sans avoir besoin de connaître HTML, CSS ou JavaScript.
-
-Voici quelques caractéristiques principales de Streamlit :
-- **Simplicité** : Écrire une application Streamlit se fait généralement en quelques lignes de code.
-- **Interactivité** : Il permet d'ajouter facilement des widgets interactifs (curseurs, boîtes de sélection, champs de texte, etc.).
-- **Intégration facile avec des bibliothèques Python** : Il supporte des bibliothèques populaires telles que Matplotlib, Plotly, Pandas, et bien d’autres.
-- **Mise à jour dynamique** : Les modifications apportées au code sont immédiatement visibles sans avoir à recharger la page.
-
-C'est donc un outil idéal pour prototyper des applications de data science rapidement et les déployer de manière simple.
-
-Pour utiliser *streamlit*, vous devez préalablement l'installer :
-
-```bash
-pip install streamlit
-```
-
-Notre application Streamlit comprendra un fichier de point d'entrée, le fichier que Streamlit chargera en premier. Dans cette application, nous utiliserons ce fichier pour définir la configuration initiale et créer la navigation entre les pages/menus de l'application.
-
-Exécutez ces commandes à partir du répertoire racine de votre projet :
-
-```bash
-cd dataanalysis
-mkdir streamlit_app
-cd streamlit_app
-touch movielens_app.py
-touch page1.py
-touch page2.py
-touch page3.py
-```
-
-Codes complet de l'application : voir dossier `dataanalysis/streamlit_app`
-
----
-
-Pour afficher le lien direct vers la page IMDb d'un film ainsi aue son image d'affiche, vous avez besoin d'un clé API OMDb.
-
-1. Allez sur [http://www.omdbapi.com/apikey.aspx](http://www.omdbapi.com/apikey.aspx)
-2. Demandez une **clé gratuite (Personal Use Only)**
-3. Vous recevrez un mail avec un lien comme :  
-   `http://img.omdbapi.com/?i=tt0111161&apikey=VOTRE_CLE`
-
-On peut donc créer une URL `poster_url` très facilement à partir de l’ID IMDb.
-
----
-
-Le fichier `get_movie_poster.py` permet de générer le fichier "output/links_enriched.parquet" contenant pour chaque film son lien vers sa page IMDb ainsi que le lien de son image d'affiche.
-
+-   **Automated Data Pipelines:** Implement tools like Apache Airflow or Prefect for orchestrating data processing workflows.
+-   **Database Integration:** Store processed data in a more robust database (e.g., PostgreSQL, Snowflake) instead of just files.
+-   **Advanced ML Models:** Explore more sophisticated machine learning models for recommendations or predictive analytics.
+-   **Containerization:** Dockerize the Streamlit application for easier deployment.
+-   **CI/CD:** Set up continuous integration and deployment for automated testing and releases.
+-   **Testing:** Implement unit and integration tests for data processing, utility functions, and the Streamlit application.
+-   **Performance Optimization:** Optimize data loading and processing for larger datasets.
+-   **User Authentication/Authorization:** For a production-grade Streamlit app.
